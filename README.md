@@ -18,6 +18,8 @@ pip install -e ".[dev]"     # tests
 
 PyTorch, PyTorch Geometric and `torch-scatter` should match your CUDA version. See the installation pages of those projects.
 
+To rebuild the environment of the manuscript, with every version pinned (Python 3.12.12, PyTorch 2.10.0 with CUDA 12.8), run `bash env/install.sh <conda_prefix>`. Bit-identical generation needs these versions.
+
 The generator code needs these environment variables, in the shell or in a `.env` file:
 
 ```bash

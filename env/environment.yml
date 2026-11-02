@@ -1,0 +1,11 @@
+# Minimal conda spec: only the interpreter comes from conda. Everything else is pip
+# (torch CUDA wheels and the PyG extensions are not on conda-forge for this combination).
+# Use install.sh instead of this file -- it is the tested path. This file exists so that
+#   conda env create -p <prefix> -f environment.yml
+# gives you the same interpreter if you prefer to run the pip lines by hand afterwards.
+name: crystalpref
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12.12
+  - pip
