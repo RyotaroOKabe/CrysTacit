@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the manuscript."
+title: "CrystalPref"
+type: software
+license: MIT
+authors:
+  - name: "The CrystalPref authors"
+preferred-citation:
+  type: article
+  title: "Crystal generation reveals a misalignment between expert judgment and written rules"
+  authors:
+    - name: "The CrystalPref authors"
