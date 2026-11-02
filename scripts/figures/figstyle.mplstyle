@@ -1,0 +1,56 @@
+# Draft figure style for the Materials-DPO manuscript (2026-11-02). Not applied to any figure yet.
+# Set the figure size in inches at print size: 183 mm = 7.20 in, 136 mm = 5.35 in,
+# 120 mm = 4.72 in, 89 mm = 3.50 in. Do not rescale in LaTeX.
+
+# Text
+font.family: sans-serif
+font.sans-serif: Arial, Liberation Sans
+font.size: 8
+axes.titlesize: 8
+axes.labelsize: 8
+xtick.labelsize: 8
+ytick.labelsize: 8
+legend.fontsize: 8
+mathtext.fontset: custom
+mathtext.rm: sans
+mathtext.it: sans:italic
+mathtext.bf: sans:bold
+mathtext.cal: sans
+
+# Lines
+axes.linewidth: 0.5
+lines.linewidth: 1.0
+patch.linewidth: 0.5
+hatch.linewidth: 0.5
+grid.linewidth: 0.4
+xtick.major.width: 0.5
+ytick.major.width: 0.5
+xtick.minor.width: 0.4
+ytick.minor.width: 0.4
+xtick.major.size: 2.5
+ytick.major.size: 2.5
+xtick.minor.size: 1.5
+ytick.minor.size: 1.5
+xtick.direction: out
+ytick.direction: out
+
+# Axes and legend
+axes.spines.top: False
+axes.spines.right: False
+legend.frameon: False
+axes.edgecolor: 444444
+xtick.color: 444444
+ytick.color: 444444
+axes.labelcolor: black
+text.color: black
+
+# Color order: Paul Tol, vibrant
+axes.prop_cycle: cycler('color', ['EE7733', '0077BB', '33BBEE', 'EE3377', 'CC3311', '009988', 'BBBBBB'])
+
+# Output: embedded, editable text at print size
+pdf.fonttype: 42
+ps.fonttype: 42
+svg.fonttype: none
+savefig.format: pdf
+savefig.bbox: standard
+savefig.transparent: False
