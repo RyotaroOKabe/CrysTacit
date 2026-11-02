@@ -23,6 +23,7 @@ dependencies = [
     "scikit-learn",
     "pymatgen>=2023.0.0",
     "ase>=3.22.0",
+    "chgnet>=0.3.0",
     "smact",
     "pyxtal",
     "networkx",
@@ -36,7 +37,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-phonon = ["phonopy", "seekpath", "chgnet>=0.3.0", "mattersim", "mace-torch"]
+phonon = ["phonopy", "seekpath", "mattersim", "mace-torch"]
 dev = ["pytest>=7.3.0"]
 
 [tool.setuptools.packages.find]

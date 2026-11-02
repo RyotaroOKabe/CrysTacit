@@ -18,6 +18,18 @@ pip install -e ".[dev]"     # tests
 
 PyTorch, PyTorch Geometric and `torch-scatter` should match your CUDA version. See the installation pages of those projects.
 
+The generator code needs these environment variables, in the shell or in a `.env` file:
+
+```bash
+export PROJECT_ROOT=$PWD      # required; importing diffcsp changes into this folder
+export HYDRA_JOBS=<folder>    # Hydra output
+export WANDB_DIR=<folder>     # Weights & Biases output
+```
+
+Run the tests with `PYTHONPATH=src:. pytest tests`. Tests that need a trained checkpoint are skipped without one.
+
+`diffcsp.pl_modules.gnn` is used only by the property models of the original DiffCSP, which this repository does not include, and it does not import under recent versions of PyTorch Geometric.
+
 ## Procedure
 
 Paths in angle brackets are yours. The pretrained DiffCSP checkpoint is the frozen reference model.
