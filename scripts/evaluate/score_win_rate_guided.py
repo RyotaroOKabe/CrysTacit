@@ -28,6 +28,7 @@ Outputs: results/2026-08-31_labelset_wr/{volume_flags_labelset.csv,
 """
 
 from __future__ import annotations
+import argparse
 
 import csv
 import glob
@@ -59,6 +60,19 @@ POOL_FAMS = {"HDDO-dsv9": "HDDO-dsv9-pool", "HDDO-c200pv": "HDDO-c200pv-pool", "
 
 
 def main() -> int:
+    global SHARE, SHARE_COMB, STAGING, PRIOR_FLAGS, OUT
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--share", type=Path, default=SHARE)
+    ap.add_argument("--share_comb", type=Path, default=SHARE_COMB)
+    ap.add_argument("--staging", type=Path, default=STAGING)
+    ap.add_argument("--prior_flags", type=Path, default=PRIOR_FLAGS)
+    ap.add_argument("--out", type=Path, default=OUT)
+    a = ap.parse_args()
+    SHARE = a.share
+    SHARE_COMB = a.share_comb
+    STAGING = a.staging
+    PRIOR_FLAGS = a.prior_flags
+    OUT = a.out
     OUT.mkdir(parents=True, exist_ok=True)
 
     # --- 1. vpa flags for the new HDDO structures ---

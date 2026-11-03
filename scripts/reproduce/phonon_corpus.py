@@ -11,6 +11,7 @@ Output:
 
     PYTHONNOUSERSITE=1 python scripts/k0_join_corpus.py
 """
+import argparse
 import json
 import sys
 from pathlib import Path
@@ -32,6 +33,15 @@ def crystal_to_structure(c):
 
 
 def main():
+    global FOLDS, DESC, OUT
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--folds", type=Path, default=FOLDS)
+    ap.add_argument("--desc", type=Path, default=DESC)
+    ap.add_argument("--out", type=Path, default=OUT)
+    a = ap.parse_args()
+    FOLDS = a.folds
+    DESC = a.desc
+    OUT = a.out
     OUT.mkdir(parents=True, exist_ok=True)
     cif_dir = OUT / "corpus_cifs"
     cif_dir.mkdir(exist_ok=True)

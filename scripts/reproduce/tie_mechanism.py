@@ -12,6 +12,7 @@ Run:
 """
 
 from __future__ import annotations
+import argparse
 
 import csv
 import json
@@ -77,6 +78,17 @@ def save(fig, name):
 
 
 def main():
+    global BLIND, DSET, RES_IN, OUT
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--blind", type=Path, default=BLIND)
+    ap.add_argument("--dataset", type=Path, default=DSET)
+    ap.add_argument("--inputs", type=Path, default=RES_IN)
+    ap.add_argument("--out", type=Path, default=OUT)
+    a = ap.parse_args()
+    BLIND = a.blind
+    DSET = a.dataset
+    RES_IN = a.inputs
+    OUT = a.out
     OUT.mkdir(parents=True, exist_ok=True)
     smap = {r["structure_id"]: r for r in csv.DictReader(open(BLIND / "structures_map.csv"))}
     pmap = {r["pair_id"]: r for r in csv.DictReader(open(BLIND / "pairs_map.csv"))}

@@ -34,25 +34,32 @@ Run the tests with `PYTHONPATH=src:. pytest tests`. Tests that need a trained ch
 
 ## Procedure
 
-Paths in angle brackets are yours. The pretrained DiffCSP checkpoint is the frozen reference model.
+Paths in angle brackets are yours. The pretrained DiffCSP checkpoint is the frozen reference model. The values below are those of the manuscript. Set `PYTHONPATH=src` if you did not install the package, and run `--help` on any entry point for all arguments.
 
 ```bash
-# 1. Fit the preference potential, and estimate the fraction of reversed labels
-python -m dpo.potential.train --pairs_pt <pairs.pt> --model_path <diffcsp_ckpt> --out_dir <potential> --gamma 0.3
-python -m dpo.potential.score --pairs_pt <heldout.pt> --potential_ckpt <potential_ckpt> --model_path <diffcsp_ckpt> --margins_out <margins>
-python -m dpo.filtering.run_flip_bayes --from_margins <margins> --out_dir <eps> --gamma 0.3 \
-    --model_path <diffcsp_ckpt> --filter_ckpt <potential_ckpt> --noisy_pt <heldout.pt>
+# 1. Fit the preference potential on the training folds (repeat for each fold)
+python -m dpo.potential.train --pairs_pt <train_pairs.pt> --model_path <diffcsp_dir> --out_dir <potential> \
+    --gamma 0.3 --epochs 100 --lr 1e-4 --wd 1e-4 --batch_size 32 --seed 42
 
-# 2. Record reference trajectories and fit the twisting network
-python -m dpo.doob.record_trajectories --model_path <diffcsp_ckpt> --out_dir <bank>
-python -m dpo.doob.train_hnet --bank_dir <bank> --val_dir <bank_val> --potential_ckpt <potential_ckpt> \
-    --model_path <diffcsp_ckpt> --out_dir <hnet> --objective log
+# 2. Score each held-out fold with the potential that excluded it
+python -m dpo.potential.score --pairs_pt <heldout_fold.pt> --potential_ckpt <potential>/potential_final.pt \
+    --model_path <diffcsp_dir> --margins_out <margins_fold.pt>
 
-# 3. Generate with guidance (K = 32 proposals per step in the manuscript)
-python -m dpo.doob.generate_guided --arms <label:ckpt:channels> --model_path <diffcsp_ckpt> --out_root <out>
+# 3. Estimate the fraction of reversed labels from the pooled held-out margins
+python -m dpo.filtering.run_flip_bayes --from_margins <fold0.pt>,<fold1.pt>,<fold2.pt>,<fold3.pt>,<fold4.pt> \
+    --out_dir <eps> --beta0 1.0 --gamma 0.3
+
+# 4. Record reference trajectories and fit the twisting network to the potential fitted on all labels
+python -m dpo.doob.record_trajectories --model_path <diffcsp_dir> --out_dir <bank> --num_traj 16000 --k_timesteps 16 --seed 42
+python -m dpo.doob.train_hnet --bank_dir <bank> --val_dir <bank_val> --potential_ckpt <potential>/potential_final.pt \
+    --model_path <diffcsp_dir> --out_dir <hnet> --objective log --epochs 30 --lr 1e-4 --wd 1e-4 --seed 42
+
+# 5. Generate with guidance. twisted32 is the twisted sampler with K = 32, and it is required
+python -m dpo.doob.generate_guided --arms "base:NONE guided:<hnet>/hnet_final.pt:twisted32" --model_path <diffcsp_dir> \
+    --out_root <out> --num_total 200 --batch_size 50 --step_lr 5e-6 --seed 2001
 ```
 
-Set `PYTHONPATH=src` if you did not install the package. Run `--help` on any entry point for all arguments.
+Steps 1 to 3 were run with this repository on a small input, and step 5 reproduced the structures of the manuscript exactly. Step 4 was checked only for its arguments here.
 
 ### Determinism
 
@@ -72,7 +79,16 @@ Generation is deterministic only with deterministic algorithms enabled, cuDNN au
 | `scripts/figures` | figures and the shared style |
 | `tests` | unit tests |
 
-Scripts read external data from `$CRYSTALPREF_DATA` (default `data/`) and write to `results/`.
+Scripts take their paths as arguments. External data default to `$CRYSTALPREF_DATA` (default `data/`):
+
+| Folder | Contents |
+|---|---|
+| `generated/` | generated structures and their potential values |
+| `scores/` | band-structure scores of the generated structures |
+| `phonon/nims/records/` | phonon database records |
+| `blind_maps/`, `datasets/` | blinding maps and rating sets. Not public. The scripts that need them, `evaluate/blind_rater_*.py` and `reproduce/tie_mechanism.py`, show the analysis but do not run without them |
+
+Result tables default to `results/`.
 
 ## Manuscript figures
 

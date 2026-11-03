@@ -15,13 +15,18 @@ Outputs: results/2026-08-25_hddo_external_wr/{merged_scores.csv,volume_flags_mer
          paired_wr_w0.2.json,paired_wr_w0.5.json,paired_wr_w1.0.json}
 Run:  PYTHONNOUSERSITE=1 python scripts/run_hddo_wr.py
 """
-import csv, os, subprocess, sys
+import argparse, csv, os, subprocess, sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 DATA = Path(os.environ.get("CRYSTALPREF_DATA", "data"))
 SHARE = DATA / "scores/hddo_flatband_W_20260825"
 OUT = REPO / "results/2026-08-25_hddo_external_wr"
+_ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+_ap.add_argument("--share", type=Path, default=SHARE)
+_ap.add_argument("--out", type=Path, default=OUT)
+_a = _ap.parse_args()
+SHARE, OUT = _a.share, _a.out
 OFF = {"s42": 0, "s43": 1000, "s44": 2000}
 FIELDS = ["group", "index", "cif", "W_w1.0", "W_w0.5", "W_w0.2", "in_window_w1.0",
           "in_window_w0.5", "in_window_w0.2", "ef_ref", "ef_corrected", "status", "fail_reason"]

@@ -12,6 +12,7 @@ f_hat hold-out).
 
     PYTHONNOUSERSITE=1 python scripts/k2_fhat_vs_kappa.py
 """
+import argparse
 import json
 import sys
 from pathlib import Path
@@ -70,6 +71,11 @@ def comp_score_oof(c):
 
 
 def main():
+    global R
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--results", type=Path, default=R)
+    a = ap.parse_args()
+    R = a.results
     rng = np.random.default_rng(0)
     c = pd.read_csv(R / "corpus.csv")
     f = pd.read_csv(R / "fhat_corpus.csv")

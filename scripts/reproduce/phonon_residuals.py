@@ -6,6 +6,7 @@ crystal system; Spearman(log10 kappa_L, omega_ac_max) stratified by natoms_prim 
 
     PYTHONNOUSERSITE=1 python scripts/k5_residuals.py
 """
+import argparse
 import json
 import sys
 from pathlib import Path
@@ -29,6 +30,13 @@ def crystal_system(spg):
 
 
 def main():
+    global R, CORE
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--results", type=Path, default=R)
+    ap.add_argument("--core", type=Path, default=CORE)
+    a = ap.parse_args()
+    R = a.results
+    CORE = a.core
     c = pd.read_csv(R / "corpus.csv")
     c = c[c["has_klat"]].reset_index(drop=True)
     core = pd.read_parquet(CORE, columns=["mp_id", "modulus[GPa]", "mfp[nm]", "volume[A^3]", "natoms_prim"]).rename(
