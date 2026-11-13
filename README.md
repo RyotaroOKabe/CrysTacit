@@ -4,6 +4,8 @@ Learn what experts prefer in crystals from pairwise comparisons, and guide a cry
 
 CrystalPref implements H-DDO, flip-aware Hölder direct distributional optimization, for the crystal diffusion model DiffCSP. Experts or a computed descriptor compare pairs of crystals. A preference potential $f$, lower for the preferred crystal, is fitted to the comparisons, and the fraction of reversed labels is estimated with a generalized Bayesian posterior. Generation is then guided by a twisted sampler.
 
+**Sign convention.** The manuscript writes the learned function as a latent reward $r$, higher for the preferred crystal. The code works with its negative, the potential $f = -r$, which it minimizes, so every `f`, `f_hat` and potential value in the code and its outputs is the negative of the manuscript's $r$. Margins and percentile ranks are the same in both conventions.
+
 > **Status:** pre-release code for the manuscript "Crystal generation reveals a misalignment between expert judgment and written rules". The name, data links and citation are provisional.
 
 ## Installation
