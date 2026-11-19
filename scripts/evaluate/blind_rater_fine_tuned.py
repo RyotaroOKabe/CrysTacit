@@ -45,7 +45,7 @@ from pathlib import Path
 from scipy.stats import binomtest, chi2, norm
 
 REPO = Path(__file__).resolve().parents[2]
-DEFAULT_BLIND = Path(os.environ.get("CRYSTALPREF_DATA", "data")) / "blind_maps/ds-v10_hb4-blind-g0_2026-08"
+DEFAULT_BLIND = Path(os.environ.get("CRYSTACIT_DATA", "data")) / "blind_maps/ds-v10_hb4-blind-g0_2026-08"
 ARMS = ["HB-RAWc", "HB1-FILT", "HB2-FILT", "HB-RAWv9", "HB3-FILT", "HB4-FILT"]
 PRIMARY_ARM = "HB2-FILT"
 Z = norm.ppf(0.975)

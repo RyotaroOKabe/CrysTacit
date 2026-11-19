@@ -3,7 +3,7 @@
 # Use install.sh instead of this file -- it is the tested path. This file exists so that
 #   conda env create -p <prefix> -f environment.yml
 # gives you the same interpreter if you prefer to run the pip lines by hand afterwards.
-name: crystalpref
+name: crystacit
 channels:
   - conda-forge
 dependencies:

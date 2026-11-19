@@ -50,7 +50,7 @@ from blind_rater_fine_tuned import (  # noqa: E402  -- same estimators, delibera
     wilson,
 )
 
-DEFAULT_BLIND = Path(os.environ.get("CRYSTALPREF_DATA", "data")) / "blind_maps/ds-v12_labelset-blind-g0_2026-08"
+DEFAULT_BLIND = Path(os.environ.get("CRYSTACIT_DATA", "data")) / "blind_maps/ds-v12_labelset-blind-g0_2026-08"
 FAMS = {
     "dsv9": [("G0-s42", "HDDO-dsv9-s42"), ("G0-s43", "HDDO-dsv9-s43"), ("G0-s44", "HDDO-dsv9-s44")],
     "c200pv": [("G0-s42", "HDDO-c200pv-s42"), ("G0-s43", "HDDO-c200pv-s43"),

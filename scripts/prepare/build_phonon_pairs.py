@@ -42,7 +42,7 @@ warnings.filterwarnings("ignore")
 logging.basicConfig(level=logging.INFO, format="%(message)s")
 logger = logging.getLogger(__name__)
 
-REC = Path(os.environ.get("CRYSTALPREF_DATA", "data")) / "phonon/nims/records"
+REC = Path(os.environ.get("CRYSTACIT_DATA", "data")) / "phonon/nims/records"
 DESC = Path("results/2026-08-25_phonon_preference/descriptors.parquet")
 OUT = Path("data/preference_pairs/phonon_2026-08")
 FIVE = ["v_rms", "omega_ac_max", "R_AO", "F_low_opt", "S_LF_flat"]

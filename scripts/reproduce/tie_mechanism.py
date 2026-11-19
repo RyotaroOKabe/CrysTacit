@@ -29,7 +29,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib.lines import Line2D  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[2]
-DATA = Path(os.environ.get("CRYSTALPREF_DATA", "data"))
+DATA = Path(os.environ.get("CRYSTACIT_DATA", "data"))
 BLIND = DATA / "blind_maps/ds-v10_hb4-blind-g0_2026-08"
 DSET = DATA / "datasets/ds-v10_hb4-blind-g0_2026-08"
 RES_IN = REPO / "results" / "2026-08-23_d1_blind"

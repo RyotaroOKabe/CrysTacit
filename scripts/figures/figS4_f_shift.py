@@ -19,7 +19,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import figstyle  # noqa: E402
 
 logger = logging.getLogger(__name__)
-SRC = Path(os.environ.get("CRYSTALPREF_DATA", "data")) / "generated/hddo_dsv9_screen12k_2026-09-01/scores_all.csv"
+SRC = Path(os.environ.get("CRYSTACIT_DATA", "data")) / "generated/hddo_dsv9_screen12k_2026-09-01/scores_all.csv"
 C = figstyle.COLORS
 
 

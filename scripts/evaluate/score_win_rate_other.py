@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """H-DDO external WR vs G0 (one-time, 2026-08-25) -- runs the frozen registration on the scoring
-share under $CRYSTALPREF_DATA/scores/.
+share under $CRYSTACIT_DATA/scores/.
 
 What it does (no statistics of its own -- everything is delegated to the calibrated
 scripts/paired_wr.py):
@@ -19,7 +19,7 @@ import argparse, csv, os, subprocess, sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
-DATA = Path(os.environ.get("CRYSTALPREF_DATA", "data"))
+DATA = Path(os.environ.get("CRYSTACIT_DATA", "data"))
 SHARE = DATA / "scores/hddo_flatband_W_20260825"
 OUT = REPO / "results/2026-08-25_hddo_external_wr"
 _ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])

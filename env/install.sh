@@ -1,7 +1,7 @@
 #!/bin/bash
 # Build the Python environment used for the manuscript.
 #
-#   bash install.sh <conda_prefix>          e.g. bash install.sh $HOME/envs/crystalpref
+#   bash install.sh <conda_prefix>          e.g. bash install.sh $HOME/envs/crystacit
 #
 # What it does: conda env with Python 3.12.12 -> pip: torch 2.10.0 (CUDA 12.8 wheels)
 # -> torch_scatter / torch_sparse prebuilt for torch 2.10.0+cu128 -> torch-geometric 2.7.0

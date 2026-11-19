@@ -40,7 +40,7 @@ import warnings
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
-DATA = Path(os.environ.get("CRYSTALPREF_DATA", "data"))
+DATA = Path(os.environ.get("CRYSTACIT_DATA", "data"))
 SHARE = DATA / "scores/hddo_labelsets_W_20260831"
 SHARE_COMB = DATA / "scores/hddo_flatband_W_20260825"
 STAGING = DATA / "generated/hddo_label_sets_staging_2026-08-24"

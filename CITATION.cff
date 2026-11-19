@@ -1,12 +1,12 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite the manuscript."
-title: "CrystalPref"
+title: "CrysTacit"
 type: software
 license: MIT
 authors:
-  - name: "The CrystalPref authors"
+  - name: "The CrysTacit authors"
 preferred-citation:
   type: article
-  title: "Crystal generation reveals a misalignment between expert judgment and written rules"
+  title: "Reward misalignment as an opportunity for materials discovery"
   authors:
-    - name: "The CrystalPref authors"
+    - name: "The CrysTacit authors"
