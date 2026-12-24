@@ -23,7 +23,7 @@ import torch
 # A-column 9D cspnet hits CUBLAS_STATUS_INVALID_VALUE on cublasSgemmStridedBatched
 # under torch 2.10.0+cu128 on Perlmutter A100s (legacy strided-batched GEMM kernel).
 # Forcing the cuBLASLt backend avoids it. Proven for gen/score; applied here so
-# A-column DPO *training* uses the same backend. No-op on the 6D scigen_dpo path.
+# A-column DPO *training* uses the same backend.
 if torch.cuda.is_available():
     torch.backends.cuda.preferred_blas_library("cublaslt")
 
@@ -332,8 +332,8 @@ def train_dpo(
             loaders with stratum-specific T ranges.
         apply_T: If True (default), multiply margin by T (diffusion horizon) before
             β·margin in both the DPO loss and the ε̂ diagnostic. Reproduces
-            the paper's σ-arg scale β·T·g_θ(t) (material_dpo.tex line 316-321).
-            Set False to revert to the historical v1.2-diag-log scale β·margin.
+            the σ-arg scale β·T·g_θ(t) of Diffusion-DPO (Wallace et al., 2024, Eq. 14).
+            Set False for the unscaled β·margin.
             Default aligns with the CLI (--apply_T default=True) and the loss-fn defaults.
         mc_t_samples: Timestep draws averaged per optimizer step . 1 (default) = current behavior
             (byte-identical). >1 reduces gradient variance; incompatible with
@@ -342,16 +342,14 @@ def train_dpo(
         model_loader: Optional callable ``model_path -> (model, cfg)`` used to
             load the policy model. Defaults to ``load_diffcsp_model`` (the
             unconstrained DiffCSP loader) when None — byte-identical to historical
-            behavior. The SCIGEN+ constrained entry injects
-            ``scigen_dpo.models.load_constrained_model``.
+            behavior. A structure-constrained generator can inject its own loader here.
         wrapper_cls: Optional ``DPODiffusionWrapper`` subclass used to wrap the
-            policy. Defaults to ``DPODiffusionWrapper`` when None. The constrained
-            entry injects ``ConstrainedDPODiffusionWrapper`` (6D lattice channel).
+            policy. Defaults to ``DPODiffusionWrapper`` when None. A structure-constrained
+            generator can inject its own wrapper here.
         win_rate_fn: Optional callable with the same signature as
             ``_run_win_rate_eval`` used for the periodic/final Win Rate eval.
             Defaults to ``_run_win_rate_eval`` (unconstrained generation) when None.
-            The constrained entry injects
-            ``scigen_dpo.evaluation.constrained_win_rate.run_constrained_win_rate_eval``.
+            A structure-constrained generator can inject its own evaluation here.
     """
     torch.manual_seed(seed)
     np.random.seed(seed)
@@ -752,7 +750,7 @@ def train_dpo(
 
 def main(model_loader=None, wrapper_cls=None, win_rate_fn=None, argv=None):
     """CLI entry. Optional model_loader/wrapper_cls/win_rate_fn inject a non-default
-    model backend + eval (e.g. the SCIGEN+ constrained model) while reusing the full
+    model backend + eval (e.g. a structure-constrained generator) while reusing the full
     arg parsing and training machinery. All None ⇒ unconstrained DiffCSP-DPO."""
     args = build_parser().parse_args(argv)
 

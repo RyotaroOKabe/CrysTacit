@@ -36,8 +36,8 @@ def score_pairs(
         total_T: Diffusion horizon; use ``dpo.policy.beta_scheduler.timesteps``.
         device: Target device.
         mc_samples: Number of independent timestep draws to average. ``1`` matches the
-            training-time single-draw ε̂; ``>1`` reduces the stochastic-g_θ variance flagged
-            in the 2026-05-27 meeting (§3.7), giving a cleaner classification signal.
+            training-time single-draw ε̂; ``>1`` reduces the variance of the stochastic g_θ,
+            giving a cleaner classification signal.
         batch_size: Loader batch size.
         return_variance: Also return the per-pair sample variance of the single-draw
             margins across the ``mc_samples`` draws (unbiased, ddof=1; zeros when

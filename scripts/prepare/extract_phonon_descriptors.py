@@ -11,7 +11,7 @@ Conventions are frozen in src/dpo/phonon/descriptors.py (NAC off, Gamma-centred
 12x12x12 mesh, q in absolute 2*pi/Angstrom, imaginary modes kept as negative).
 
 Run:
-    env -u SBATCH_QOS -u SBATCH_ACCOUNT sbatch -A m4768 \
+    python scripts/prepare/extract_phonon_descriptors.py --records <records_dir> --out <descriptors.parquet>
 """
 import argparse
 import logging

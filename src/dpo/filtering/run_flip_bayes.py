@@ -62,7 +62,7 @@ def main() -> None:
                          "(out-of-sample when each cache was scored by the "
                          "other fold's model). Mutually exclusive with "
                          "--model_path/--filter_ckpt/--noisy_pt.")
-    # --- channel weights at SCORING time (C6: lat+type-only eps for coord-noisy
+    # --- channel weights at SCORING time (lat+type-only eps for coord-noisy
     #     / low-AUC properties like magmom; defaults reproduce all-channel margins) ---
     ap.add_argument("--w_lattice", type=float, default=1.0)
     ap.add_argument("--w_coord", type=float, default=1.0,

@@ -24,7 +24,7 @@ import torch
 # A-column 9D cspnet hits CUBLAS_STATUS_INVALID_VALUE on cublasSgemmStridedBatched
 # under torch 2.10.0+cu128 on Perlmutter A100s (legacy strided-batched GEMM kernel).
 # Forcing the cuBLASLt backend avoids it. Proven for gen/score; applied here so
-# A-column SFT (Stage-1) uses the same backend. No-op on the 6D scigen_dpo path.
+# A-column SFT (Stage-1) uses the same backend.
 if torch.cuda.is_available():
     torch.backends.cuda.preferred_blas_library("cublaslt")
 
@@ -72,9 +72,8 @@ def train_sft(
 
     model_loader / wrapper_cls: optional injection (default None ⇒ byte-identical
         unconstrained behavior: ``load_diffcsp_model`` + ``DPODiffusionWrapper``).
-        The SCIGEN+ constrained SFT entry injects ``load_constrained_model`` +
-        ``ConstrainedDPODiffusionWrapper`` — REQUIRED for the constrained model, whose
-        ``compute_sft_loss`` must score the lattice channel in 6D crys_fam space.
+        A structure-constrained generator must inject its own loader and wrapper,
+        whose ``compute_sft_loss`` scores its own lattice representation.
     """
     torch.manual_seed(seed)
     np.random.seed(seed)
@@ -326,7 +325,7 @@ def train_sft(
 
 def main(model_loader=None, wrapper_cls=None, argv=None):
     """CLI entry. Optional model_loader/wrapper_cls inject a non-default backend
-    (e.g. the SCIGEN+ constrained model) while reusing arg parsing + the SFT loop.
+    (e.g. a structure-constrained generator) while reusing arg parsing + the SFT loop.
     Both None ⇒ unconstrained behavior."""
     parser = argparse.ArgumentParser(description="SFT Stage 1 Training")
     parser.add_argument("--model_path", required=True)

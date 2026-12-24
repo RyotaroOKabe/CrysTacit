@@ -33,8 +33,8 @@ def standard_dpo_loss(
         label_smoothing: Label smoothing factor for robustness to noisy preferences.
         reduction: "mean" (default) or "none" for per-sample losses.
         apply_T: If True (default), multiply margin by T (diffusion horizon) to use
-            the paper's σ-arg scale β·T·g_θ(t) (material_dpo.tex line 316-321).
-            apply_T=False reverts to the historical v1.2-diag-log scale β·margin.
+            the σ-arg scale β·T·g_θ(t) of Diffusion-DPO (Wallace et al., 2024, Eq. 14).
+            apply_T=False uses the unscaled β·margin.
         T: Diffusion horizon (timesteps); used only when apply_T=True. Default 1000
             (DiffCSP's standard schedule). Training overrides this with the model's
             actual beta_scheduler.timesteps when --apply_T is set.

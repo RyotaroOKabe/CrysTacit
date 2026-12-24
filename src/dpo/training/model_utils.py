@@ -88,9 +88,9 @@ def load_dpo_checkpoint(
 
 
 def load_policy_checkpoints(dpo, policy_checkpoint, sft_checkpoint, resume_from, device):
-    """Apply C4 / two-stage / resume checkpoint loading to a DPO wrapper.
+    """Apply policy-only / two-stage / resume checkpoint loading to a DPO wrapper.
 
-    - policy_checkpoint (C4): load into policy only; reference stays as base.
+    - policy_checkpoint: load into policy only; reference stays as base.
     - sft_checkpoint (two-stage): load into both policy and reference (frozen).
     - resume_from: load policy state and advance the start epoch.
 

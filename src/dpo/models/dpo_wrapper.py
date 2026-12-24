@@ -80,13 +80,10 @@ class DPODiffusionWrapper(nn.Module):
     Computes improvement scores as the DPO log-likelihood proxy.
     """
 
-    # NOTE (Phase 1.6, paper-code alignment): w_lattice/w_coord/w_type are scalar
-    # channel multipliers that are NOT specified in the paper (material_dpo.tex
-    # uses only the per-channel per-timestep weights ω_t^(z) embedded inside each
-    # I_θ^(z), summed plainly across channels — see line 294, eq:I_total). Setting
-    # w_* != 1.0 deviates from the paper's prescription. Defaults of 1.0 reproduce
-    # the paper's plain channel-sum form. Non-default values should be documented
-    # in any progress report that uses them.
+    # NOTE: w_lattice/w_coord/w_type are scalar channel multipliers on top of the
+    # per-channel per-timestep weights ω_t^(z) inside each I_θ^(z), which are summed
+    # plainly across channels. Defaults of 1.0 give that plain channel sum, the form
+    # used in the manuscript; other values deviate from it and should be reported.
     def __init__(self, policy_model, freeze_reference=True, max_t=None,
                  adaptive_t=False, adaptive_t_bins=None,
                  w_lattice=1.0, w_coord=1.0, w_type=1.0):
@@ -253,16 +250,16 @@ class DPODiffusionWrapper(nn.Module):
             pred_l, pred_x = decoder_out
 
         # Compute coordinate targets
-        # Coord-channel (F) deviation from Wallace et al. Eq. 14 (C6):
+        # Coord-channel (F) deviation from Wallace et al. Eq. 14:
         #   Lattice + atom-type channels: ε-MSE = ‖pred − rand‖² (ELBO, paper-faithful ✅)
         #   Coord channel: d_log_p_wrapped_normal / √σ_norm — denoising score matching
-        #     on the torus (material_dpo.tex remark after eq:dF), NOT ε-MSE. Periodicity
+        #     on the torus, NOT ε-MSE. Periodicity
         #     is handled implicitly via mirror-image summation — no explicit wrap_±.
         #     Consequence: βT·(d_ref−d_θ) for coords is NOT an exact log-likelihood
         #     ratio. AUC/ranking is robust; absolute ε̂ is biased when coord dominates
-        #     (use lat+type-only ε̂ for low-AUC properties like magmom — P4-1d showed
-        #     coord std=2.5, near-zero signal).
-        # β bookkeeping (C2): our `beta` is raw; Wallace report β_paper = β·T.
+        #     (use lat+type-only ε̂ for low-AUC properties such as the magnetic
+        #     moment, where the coord channel is noisy with near-zero signal).
+        # β bookkeeping: our `beta` is raw; Wallace report β_paper = β·T.
         #   With apply_T=True the σ-arg = β·T·margin, matching their Eq. 14. Already
         #   logged at training start (train_dpo.py "effective σ-arg scale"). No code
         #   change needed.
@@ -501,8 +498,8 @@ class DPODiffusionWrapper(nn.Module):
 
         # Compute improvement scores
         if mc_t_samples > 1:
-            # C1: average g_theta over mc_t_samples independent t draws within
-            # this optimizer step (approximates Eq. 11's E_t inside sigma).
+            # Average g_theta over mc_t_samples independent t draws within
+            # this optimizer step (approximates the expectation over t inside sigma).
             # Reported metrics come from the last draw (no extra forward pass).
             margins_w = getattr(winner_batch, "margin", None)
             w_scores_list, l_scores_list = [], []

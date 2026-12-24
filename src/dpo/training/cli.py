@@ -114,7 +114,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--policy_checkpoint", type=str, default=None,
                         help="Path to checkpoint to load into policy only. "
                              "Reference model stays as base DiffCSP. "
-                             "Use for C4: SFT-warmed policy + base π_ref.")
+                             "Use for an SFT-warmed policy with the base π_ref.")
     parser.add_argument("--resume_from", type=str, default=None,
                         help="Path to DPO checkpoint to resume training from. "
                              "Loads policy state dict, optimizer state, and "
@@ -122,10 +122,9 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--apply_T", type=lambda x: x.lower() == "true", default=True,
                         help="If True (default), multiply margin by T (diffusion horizon) "
                              "before β·margin in both the DPO loss and the ε̂ diagnostic. "
-                             "Reproduces the paper's σ-arg scale β·T·g_θ(t) "
-                             "(material_dpo.tex line 316-321). Validated to improve win "
-                             "rate stability. Set --apply_T False only to reproduce "
-                             "v1.2-diag-log byte-identical results.")
+                             "Reproduces the σ-arg scale β·T·g_θ(t) of Diffusion-DPO "
+                             "(Wallace et al., 2024, Eq. 14). Set --apply_T False "
+                             "for the unscaled β·margin.")
     parser.add_argument("--mc_t_samples", type=int, default=1,
                         help="Timestep draws averaged per optimizer step (1=current "
                              "default, Eq. 14 single-draw SGD; >1 approximates Eq. 11 "

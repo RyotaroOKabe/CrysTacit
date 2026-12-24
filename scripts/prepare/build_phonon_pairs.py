@@ -22,7 +22,7 @@ material appears in many pairs and pair-level splitting leaks it across folds
 .
 
 Run:
-    env -u SBATCH_QOS -u SBATCH_ACCOUNT sbatch -A m4768 \
+    python scripts/prepare/build_phonon_pairs.py --desc <descriptors.parquet> --out <out_dir>
 """
 import argparse
 import json

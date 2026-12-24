@@ -4,7 +4,8 @@ Implements multiple Hölder divergence variants for DPO:
 - h_dpo: Direct Hölder divergence loss
 - r_h_dpo: Log-domain stable Hölder loss
 
-Reference: "Provably Robust DPO: Aligning Language Models with Noisy Feedback"
+Reference: M. Fujisawa, M. Adachi and M. A. Osborne, "Scalable Valuation of Human
+Feedback through Provably Robust Model Alignment", NeurIPS 2025.
 """
 import torch
 import torch.nn.functional as F
@@ -70,8 +71,8 @@ def holder_dpo_loss(
         label_smoothing: Label noise robustness.
         reduction: "mean" (default) or "none" for per-sample losses.
         apply_T: If True (default), multiply margin by T (diffusion horizon) to use
-            the paper's σ-arg scale β·T·g_θ(t) (material_dpo.tex line 316-321).
-            apply_T=False reverts to the historical v1.2-diag-log scale β·margin.
+            the σ-arg scale β·T·g_θ(t) of Diffusion-DPO (Wallace et al., 2024, Eq. 14).
+            apply_T=False uses the unscaled β·margin.
         T: Diffusion horizon (timesteps); used only when apply_T=True. Default 1000
             (DiffCSP's standard schedule). Training overrides this with the model's
             actual beta_scheduler.timesteps when --apply_T is set.
@@ -171,11 +172,10 @@ def estimate_contamination_ratio(
 ) -> float:
     """Estimate contamination ratio ε̂ via the ideal-separation limit.
 
-    Reference: SCIGEN+ material_dpo.tex, Proposition (Bounded empirical estimator
-    and ideal-separation sanity check), Eq. (ideal_separation_xi).
-          material_dpo.tex, Section "Estimating the outlier proportion".
+    Reference: the outlier-proportion estimator of Fujisawa, Adachi and Osborne
+    (NeurIPS 2025), in its ideal-separation limit.
 
-    The proposition proves that when M out of N pairs are outliers with
+    When M out of N pairs are outliers with
     p_i = σ(u_θ(s_i)) → 0 (model strongly disagrees with label) and clean pairs
     have p_i → 1, the normalized estimator recovers ε̂ = M/N exactly.
 
@@ -190,7 +190,7 @@ def estimate_contamination_ratio(
     agree in the ideal-separation limit; this version is simpler, bounded by
     construction, and has no free sensitivity to the scale of σ values.
 
-    Note (C6): when per-channel scores are available, prefer lattice+type only
+    Note: when per-channel scores are available, prefer lattice+type only
     for ε̂ on coord-heavy or low-AUC properties (coord uses score matching, not
     ε-MSE, so its contribution is not an exact log-likelihood ratio).
 
@@ -213,7 +213,8 @@ def estimate_contamination_ratio_paper(
 ) -> float:
     """Estimate contamination ratio epsilon_hat via the paper's normalized moment-ratio.
 
-    Implements material_dpo.tex lines 876-900 (label eq:xi_hat_normalized):
+    Implements the normalized moment-ratio estimator of Fujisawa, Adachi and Osborne
+    (NeurIPS 2025):
         p_bar_i = sigma(score_i) / sum_j sigma(score_j)
         xi_hat = (1/N) * sum_i p_bar_i^gamma / sum_i p_bar_i^(1+gamma)
         epsilon_hat = 1 - xi_hat
@@ -222,7 +223,7 @@ def estimate_contamination_ratio_paper(
     uses the hard-indicator (scores<0).mean()). The two should agree in the
     ideal-separation limit (p_i in {0, 1}) and diverge when p_i clusters near 0.5.
 
-    Note (C6): when per-channel scores are available, prefer lattice+type only
+    Note: when per-channel scores are available, prefer lattice+type only
     for ε̂ on coord-heavy or low-AUC properties (coord uses score matching, not
     ε-MSE, so its contribution is not an exact log-likelihood ratio).
 

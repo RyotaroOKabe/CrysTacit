@@ -15,7 +15,7 @@ Properties (tested in tests/test_flip_aware_holder.py):
   * eps = 0: q = r, reduces to a plain normalized-DPD preference loss
   * affine transform of the binary DPD score => same MAP minimizer per gamma
 
-           flip_aware_holder_bayes_diffcsp.tex (eq:dpd-loss, eq:flip-channel)
+Derivation: Supplementary Note S2 of the manuscript (loss and flip channel).
 
 This module is ADDITIVE: nothing in holder_dpo.py / standard_dpo.py is
 modified, and train_dpo only enters this code path with --loss flip_aware_holder.
